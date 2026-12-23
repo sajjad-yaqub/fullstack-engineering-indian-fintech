@@ -45,8 +45,10 @@ Build: design for low-end Android and slow networks; PWA behaviour for flaky con
 Review: no PII or tokens in URLs, localStorage or analytics; every error and empty state handled; no secrets in the bundle; sessions use httpOnly, secure, same-site cookies; automated accessibility checks and component tests exist for consent and payment screens; verify visually in a real browser, not just by reading code.
 
 ### 4. Backend
-Build: loan and application lifecycles as explicit state machines with legal transitions only; idempotency keys on every write that moves state or money; timeouts, retries with backoff and jitter, and dead-letter handling on every outside call; background jobs safe to run twice.
-Review: race conditions (double submit, concurrent webhooks); partial failure (what is true if step 3 of 5 fails); transaction boundaries; error paths do not leak internals or PII; money math checked against hand-worked cases (EMI, LTV, APR, part-payment, rounding, month-end, leap year, bank holidays).
+Build: loan and application lifecycles as explicit state machines with legal transitions only; idempotency keys on every write that moves state or money; timeouts and dead-letter handling on every outside call; retries with backoff and jitter only for calls that are safe to repeat; a timed-out money call (disbursal, debit, refund, mandate) is unknown, not failed, so query its status by the original reference and resend only with the same idempotency key once the provider confirms it did not happen or guarantees de-duplication; background jobs safe to run twice.
+Money: keep a double-entry, append-only ledger; correct by reversing entries, never by updating or deleting; derive balances from entries; reconcile daily with bank and gateway files and give every break an owner and an age; manual adjustments, waivers, refunds and payouts need a maker and a different checker.
+Servicing: define in code and tests the repayment allocation order, days past due, SMA and NPA tagging, part-prepayment, foreclosure and refunds as the RE's policy states them; late fees are penal charges, not penal interest, and are not capitalised.
+Review: race conditions (double submit, concurrent webhooks); partial failure (what is true if step 3 of 5 fails); transaction boundaries; error paths do not leak internals or PII; money math checked against hand-worked cases (EMI, LTV, APR, part-payment, rounding, month-end, leap year, bank holidays); ledger balances to zero; no path lets one person both raise and approve a money change.
 
 ### 5. API
 Build: versioned, documented contract (OpenAPI generated from code); additive-only changes to webhook payloads; consistent error shape; pagination; rate limits per credential; short-lived tokens; signed webhooks with timestamp, retries with a schedule, and manual replay.
@@ -80,21 +82,24 @@ Review: runbooks have been exercised, not just written (failover, bureau outage,
 Build: map each regulatory duty to a control and to evidence; consent records with purpose, time, version and withdrawal; retention and purge schedules; grievance flow; cost model per action.
 Review: every requirement has evidence a person can open; data residency verified for app, database, backups, logs, object storage and vendors; counsel questions tracked until closed. FinOps: know the unit cost of an eligibility check (bureau fee), KYC, SMS OTP, e-sign and mandate; rate-limit and cap paid calls to bound abuse and runaway spend; alert on spend; tie cost to the commission or revenue per funded loan.
 
-## India fintech checklist (verify against the current circular or Act; this is a prompt list, not legal advice)
+## India fintech checklist (last checked December 2026; verify against the current circular or Act; this is a prompt list, not legal advice)
 
 Regulatory roles
 - Know who is the Regulated Entity (RE: bank or NBFC) and who is the Lending Service Provider (LSP) or DSA. Do not blur them in code, copy or contracts.
-- RBI digital lending directions: disbursal and repayment flow directly between the borrower's bank account and the RE, with no pass-through by the LSP; Key Fact Statement and APR issued by the RE before the loan; cooling-off or look-up period; grievance redressal with named officer; default loss guarantee (DLG) limits for any first-loss arrangements; consent-based data collection with purpose limitation; loan data stored on servers in India.
+- RBI digital lending directions: disbursal and repayment flow directly between the borrower's bank account and the RE, with no pass-through by the LSP; Key Fact Statement and APR issued by the RE before the loan; cooling-off period of at least one day, exit by paying principal and proportionate APR without penalty; grievance redressal with named officer; default loss guarantee (DLG) cover capped at 5% of the amount disbursed from the portfolio; consent-based data collection with purpose limitation; loan data stored on servers in India.
 - Do not present an LSP-generated number as a sanction or KFS. Offers from a lead platform are indicative.
+- LSP working with several lenders: show every offer that matches the borrower's request and name the lenders that did not match; each offer shows the RE, amount, tenor, APR, monthly repayment and any penal charges; ordering is unbiased and does not push one RE's product (in force since 1 November 2025). Test ranking against commission.
+- Recovery (RBI amendment directions of 6 August 2026, in force 1 January 2027; NBFC points here, check the text for your RE type): contact only 08:00 to 19:00 unless the borrower asks otherwise; log and record recovery calls and keep recordings six months, or until disposal if sub judice; agents hold IIBF certification (existing agents have one year); tell the borrower the agency's details at least a day before a first visit; restricting a financed device is allowed only under strict conditions.
 
 Privacy and security law
-- DPDP Act 2023 and its Rules: notice and consent in clear language, purpose limitation, retention and erasure, breach notification to the Data Protection Board and affected people, grievance officer, special care with children's data. Check current commencement dates for each obligation.
+- DPDP Act 2023 and its Rules: notice and consent in clear language, purpose limitation, retention and erasure, breach notification to the Data Protection Board and affected people, grievance officer, special care with children's data. Rules notified 13 November 2025; core duties (notice, consent, security, breach notification, rights) apply from 13 May 2027. Check dates for each obligation.
 - CERT-In directions: report cyber incidents within six hours; keep ICT logs for 180 days within India; sync clocks to government NTP sources.
 - RBI payment data localisation for payment system data.
 
 Identity and data sources
 - Aadhaar: avoid storing Aadhaar numbers; use masked or offline eKYC artefacts per UIDAI rules and the entity's authorisation. PAN verification, CKYC, DigiLocker, video KYC with liveness: each vendor can fail or time out, so design retry and manual fallback.
 - Credit bureaus (CICs: CIBIL, Experian, Equifax, CRIF): pulls need consent and a stated purpose; distinguish soft and hard enquiries; store only what is needed and purge on schedule.
+- Bureau reporting (the RE's duty, often built by the platform): since 1 July 2026, data as on the 9th, 16th, 23rd and last day of each month, sent within four calendar days; full month-end file by the 5th of the next month; fix and resubmit rejected records.
 - Account Aggregator: consent artefacts, FIU responsibilities, asynchronous fetch, consent expiry and revocation.
 
 Payments and money rules
