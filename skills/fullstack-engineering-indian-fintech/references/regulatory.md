@@ -19,7 +19,7 @@ Short RBI links: replace `ID` in `https://www.rbi.org.in/Scripts/NotificationUse
 |---|---|---|---|---|---|
 | CF | Credit Facilities Directions, 2025 (digital lending, DLG, microfinance) | 28 Nov 2025; updated 15 Jul 2026 | 12957 | 13156 | Verified |
 | RBC | Responsible Business Conduct Directions, 2025 (KFS, penal charges, resets, prepayment, documents) | 28 Nov 2025; updated 1 Jul 2026 | 12942 | 13140 | Verified |
-| RBC-2 | RBC Second Amendment, 2026 (selling, mis-selling, dark patterns) | 15 Jun 2026; in force 1 Jan 2027 | 13493 | check | Verified |
+| RBC-2 | RBC Second Amendment, 2026 (selling, mis-selling, dark patterns) | 15 Jun 2026; in force 1 Jan 2027 | 13493 | 13485 | Verified |
 | RBC-3 | RBC Third Amendment, 2026 (recovery); Fourth Amendment for banks | 6 Aug 2026; in force 1 Jan 2027 | 13672 | 13665 | Verified |
 | IRACP | Income Recognition, Asset Classification and Provisioning Directions, 2025 | 28 Nov 2025; updated 1 Oct 2026 | 12948 | 13146 | Verified |
 | RSA | Resolution of Stressed Assets Directions, 2025 (SMA, settlement, write-off) | 28 Nov 2025; updated 1 Oct 2026 | 12947 | check | Verified |
@@ -113,6 +113,7 @@ Store start event, deadline, owner and evidence for each. Alert before the breac
 
 ## Selling (RBC-2, from 1 Jan 2027)
 
+- Applies across lender types: banks have their own version with the same start date, and its DSA definition also names LSPs (ID 13485). Housing finance companies fall under the NBFC version (law-firm note: Secondary/verify).
 - DSAs and DMAs are covered under any contract label, LSPs included. Publish the list; update it within 7 calendar days. (6(2B), 101C)
 - Separate explicit consent per product, default set to "no". No funding of an add-on from the loan without explicit consent. No forced bundling; if a risk cover is required, the borrower may buy it from any provider. (101G, 101I, 101V, 101W)
 - Keep sale consent and related records until one year after that product's contract ends. (101G)

@@ -109,7 +109,7 @@ Pricing and servicing
 - KFS: a charge missing from it cannot be levied without explicit consent. Honour its validity period.
 - Floating-rate loans: on a reset, tell the borrower and offer the EMI, tenor or prepayment choice. Prepayment charges on floating-rate loans are barred for individuals' non-business loans and many small-business loans; build the decision table.
 - Closure: original property documents and lien release within 30 days, or ₹5,000 per day.
-- Selling (from 1 January 2027): separate consent per product, no forced bundling, no default-on insurance, refund path for mis-selling.
+- Selling (from 1 January 2027, banks and NBFCs; an LSP that markets or sells loans counts as a DSA): separate consent per product, no forced bundling, no default-on insurance, refund path for mis-selling.
 - Recovery (from 1 January 2027): contact only 08:00 to 19:00 unless the borrower asks otherwise; log and record recovery calls in both directions, by staff and agents, and keep them six months, or until disposal if sub judice; agents hold IIBF certification (existing agents have one year); tell the borrower the agency's details at least a day before a first visit; restrict a financed device only in stages, after 30 and 60 days past due, and lift it within an hour of payment. Marketing hours are different: 09:00 to 19:00.
 - Complaints: auto-escalate unresolved ones to the internal ombudsman by day 20 where the lender must have one; answer by day 30, after which the borrower can go to the RBI ombudsman.
 
